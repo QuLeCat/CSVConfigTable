@@ -1,5 +1,0 @@
-extends Node
-
-
-var aaa : Aaa = Aaa.new()
-var item_info : ItemInfo = ItemInfo.new()

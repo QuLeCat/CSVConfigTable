@@ -8,11 +8,15 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
-config/name="ConfigTableCSV"
+config/name="CSVConfigTable"
 config/tags=PackedStringArray("plugin")
-config/features=PackedStringArray("4.4", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]
 
@@ -24,7 +28,7 @@ CsvConfigManager="*res://example/config_table/csv_config_manager.gd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/config_table_csv/plugin.cfg")
+enabled=PackedStringArray("res://addons/csv_config_table/plugin.cfg")
 
 [rendering]
 

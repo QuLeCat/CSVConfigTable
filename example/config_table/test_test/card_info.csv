@@ -1,0 +1,10 @@
+unique_id,unique_name,###,user,attack,high,sex,position,sanwei
+int,String,,String,int,float,bool,Vector2,Vector3
+唯一id标识,唯一字符串标识,,用户名,攻击力,高度,性别,位置,三维
+10001,aa_aa_aa,,,,,,,
+10002,bb_bb_bb,,,,,,,
+10003,cc_cc_cc,,,,,,,
+10004,dd_dd_dd,,,,,,,
+10005,ff_ff_ff_ff,,,,,,,
+10006,ee_ee_ee,,,,,,,
+10007,gg_gg_gg,,,,,,,

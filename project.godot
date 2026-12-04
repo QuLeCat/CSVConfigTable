@@ -22,10 +22,6 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 buses/default_bus_layout=""
 
-[autoload]
-
-CsvConfigManager="*res://example/config_table/csv_config_manager.gd"
-
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/csv_config_table/plugin.cfg")

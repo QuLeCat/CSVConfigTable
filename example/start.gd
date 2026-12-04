@@ -26,5 +26,6 @@ func print_data(data: PropInfo.Data) -> void:
 		data.is_melee_weapon, " ",
 		data.pos_2d, " ",
 		data.pos_3d, " ",
+		data.message, " ",
 	)
 	pass

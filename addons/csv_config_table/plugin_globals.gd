@@ -12,6 +12,7 @@ const DIC_FIELD_TYPE : Dictionary[String, String] = {
 	"bool" : "bool",
 	"vector2" : "Vector2",
 	"vector3" : "Vector3",
+	"packedstringarray" : "PackedStringArray",
 }
 
 
@@ -36,6 +37,7 @@ const DIC_FIELD_TYPE : Dictionary[String, String] = {
 	"bool" : "bool",
 	"vector2" : "Vector2",
 	"vector3" : "Vector3",
+	"packedstringarray" : "PackedStringArray",
 }
 """
 
@@ -167,6 +169,10 @@ static func _parse_field(field: String, raw_type: String) -> Variant:
 				)
 			else:
 				res = Vector3.ZERO
+		"PackedStringArray":
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|")
+			res = packed_string_array
 	
 	return res
 

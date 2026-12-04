@@ -15,6 +15,7 @@ const DIC_FIELD_TYPE : Dictionary[String, String] = {
 	"bool" : "bool",
 	"vector2" : "Vector2",
 	"vector3" : "Vector3",
+	"packedstringarray" : "PackedStringArray",
 }
 
 # 数据
@@ -25,6 +26,7 @@ class Data:
 	var is_melee_weapon : bool #是否是近战武器1：是，0：不是
 	var pos_2d : Vector2 #道具位置（不含高度）
 	var pos_3d : Vector3 #道具位置（含高度）
+	var message : PackedStringArray #消息
 	
 	func duplicate() -> Data:
 		var data : Data = Data.new()
@@ -34,6 +36,7 @@ class Data:
 		data.is_melee_weapon = is_melee_weapon
 		data.pos_2d = pos_2d
 		data.pos_3d = pos_3d
+		data.message = message
 		return data
 
 # unique_name -> unique_id
@@ -102,6 +105,7 @@ static func _get_table_data() -> Array[Data]:
 		data.is_melee_weapon = _parse_field(table_data_row[4], arr_field_type[4])
 		data.pos_2d = _parse_field(table_data_row[5], arr_field_type[5])
 		data.pos_3d = _parse_field(table_data_row[6], arr_field_type[6])
+		data.message = _parse_field(table_data_row[7], arr_field_type[7])
 		arr_data.push_back(data)
 	
 	return arr_data
@@ -147,6 +151,10 @@ static func _parse_field(field: String, raw_type: String) -> Variant:
 				)
 			else:
 				res = Vector3.ZERO
+		"PackedStringArray":
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|")
+			res = packed_string_array
 	
 	return res
 

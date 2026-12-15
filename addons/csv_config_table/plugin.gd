@@ -64,7 +64,7 @@
 #   +----------------------+
 #   |        message       |
 #   +----------------------+
-#   |  PackedStringArray   |
+#   |    Array[String]     |
 #   +----------------------+
 #   |         消息          | 
 #   +----------------------+
@@ -77,11 +77,19 @@
 #     bool : `true`  `1`  `false`  `0`
 #     Vector2（逗号分割，全角半角兼容） : `1.0,2.5`  `100,3.3`
 #     Vector3（逗号分割，全角半角兼容） : `1.0,1.0,1.0`  `1.1,2.2,3.3`
-#     PackedStringArray（竖线|分割）： `hi|hello|fine|good`
+#     Vector2i（逗号分割，全角半角兼容）
+#     Vector3i（逗号分割，全角半角兼容）
+#     Array[int]（竖线|分割）
+#     Array[float]（竖线|分割）
+#     Array[String]（竖线|分割）： `hi|hello|fine|good`
+#     Array[Vector2]（竖线|分割）:  `1.0,2.0|3.0,4.0`
+#     Array[Vector3]（竖线|分割）
+#     Array[Vector2i]（竖线|分割）
+#     Array[Vector3i]（竖线|分割）  
 #----------------------------------------------------##
 # @Auther: 趣了猫
 # @Date: 2024-10-18
-# @LastEditTime: 2026-12-04
+# @LastEditTime: 2026-12-16
 # @Tags: CSV, 配置, 解析
 # @Version: 1.0.0
 # @License: MIT license

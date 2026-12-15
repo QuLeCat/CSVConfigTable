@@ -15,7 +15,15 @@ const DIC_FIELD_TYPE : Dictionary[String, String] = {
 	"bool" : "bool",
 	"vector2" : "Vector2",
 	"vector3" : "Vector3",
-	"packedstringarray" : "PackedStringArray",
+	"vector2i" : "Vector2i",
+	"vector3i" : "Vector3i",
+	"array[int]" : "Array[int]",
+	"array[float]" : "Array[float]",
+	"array[string]" : "Array[String]",
+	"array[vector2]" : "Array[Vector2]",
+	"array[vector3]" : "Array[Vector3]",
+	"array[vector2i]" : "Array[Vector2i]",
+	"array[vector3i]" : "Array[Vector3i]",
 }
 
 # 数据
@@ -26,7 +34,8 @@ class Data:
 	var is_melee_weapon : bool #是否是近战武器1：是，0：不是
 	var pos_2d : Vector2 #道具位置（不含高度）
 	var pos_3d : Vector3 #道具位置（含高度）
-	var message : PackedStringArray #消息
+	var message : Array[String] #消息
+	var arr_coords : Array[Vector2i] #坐标数组
 	
 	func duplicate() -> Data:
 		var data : Data = Data.new()
@@ -37,6 +46,7 @@ class Data:
 		data.pos_2d = pos_2d
 		data.pos_3d = pos_3d
 		data.message = message
+		data.arr_coords = arr_coords
 		return data
 
 # unique_name -> unique_id
@@ -106,12 +116,18 @@ static func _get_table_data() -> Array[Data]:
 		data.pos_2d = _parse_field(table_data_row[5], arr_field_type[5])
 		data.pos_3d = _parse_field(table_data_row[6], arr_field_type[6])
 		data.message = _parse_field(table_data_row[7], arr_field_type[7])
+		data.arr_coords = _parse_field(table_data_row[8], arr_field_type[8])
 		arr_data.push_back(data)
 	
 	return arr_data
 
 
-# 解析字段
+# 解析字段类型
+static func _parse_field_type(raw_type: String) -> String:
+	var key : String = raw_type.strip_edges().to_lower()
+	return DIC_FIELD_TYPE.get(key, "")
+
+
 static func _parse_field(field: String, raw_type: String) -> Variant:
 	var res
 	var type : String = _parse_field_type(raw_type)
@@ -133,7 +149,7 @@ static func _parse_field(field: String, raw_type: String) -> Variant:
 			# 将字符串数据中的中文逗号都变为英文逗号
 			field = field.strip_edges().replace("，", ",")
 			# 根据英文逗号分割字符串
-			var v2_str : PackedStringArray = field.split(",")
+			var v2_str : PackedStringArray = field.split(",", false)
 			if v2_str.size() == 2:
 				res = Vector2(v2_str[0].to_float(), v2_str[1].to_float())
 			else:
@@ -142,7 +158,7 @@ static func _parse_field(field: String, raw_type: String) -> Variant:
 			# 将字符串数据中的中文逗号都变成英文逗号
 			field = field.strip_edges().replace("，", ",")
 			# 根据英文逗号分割字符串
-			var v3_str : PackedStringArray = field.split(",")
+			var v3_str : PackedStringArray = field.split(",", false)
 			if v3_str.size() == 3:
 				res = Vector3(
 					v3_str[0].to_float(), 
@@ -151,15 +167,102 @@ static func _parse_field(field: String, raw_type: String) -> Variant:
 				)
 			else:
 				res = Vector3.ZERO
-		"PackedStringArray":
+		"Vector2i":
+			# 将字符串数据中的中文逗号都变为英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据英文逗号分割字符串
+			var v2i_str : PackedStringArray = field.split(",", false)
+			if v2i_str.size() == 2:
+				res = Vector2i(v2i_str[0].to_int(), v2i_str[1].to_int())
+			else:
+				res = Vector2i.ZERO
+		"Vector3i":
+			# 将字符串数据中的中文逗号都变成英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据英文逗号分割字符串
+			var v3i_str : PackedStringArray = field.split(",", false)
+			if v3i_str.size() == 3:
+				res = Vector3i(
+					v3i_str[0].to_int(), 
+					v3i_str[1].to_int(), 
+					v3i_str[2].to_int(),
+				)
+			else:
+				res = Vector3i.ZERO
+		"Array[int]":
+			res = [] as Array[int]
 			# 根据竖线|分割字符串
-			var packed_string_array : PackedStringArray = field.split("|")
-			res = packed_string_array
-	
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for int_str : String in packed_string_array:
+				res.push_back(int_str.to_int())
+		"Array[float]":
+			res = [] as Array[float]
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for float_str : String in packed_string_array:
+				res.push_back(float_str.to_float())
+		"Array[String]":
+			res = [] as Array[String]
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for string_str : String in packed_string_array:
+				res.push_back(string_str)
+		"Array[Vector2]":
+			res = [] as Array[Vector2]
+			# 将字符串数据中的中文逗号都变为英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for vector2_str : String in packed_string_array:
+				# 根据英文逗号分割字符串
+				var v2_str : PackedStringArray = vector2_str.split(",")
+				if v2_str.size() == 2:
+					res.push_back(Vector2(v2_str[0].to_float(), v2_str[1].to_float()))
+				else:
+					res.push_back(Vector2.ZERO)
+		"Array[Vector3]":
+			res = [] as Array[Vector3]
+			# 将字符串数据中的中文逗号都变为英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for vector3_str : String in packed_string_array:
+				var v3_str : PackedStringArray = vector3_str.split(",")
+				if v3_str.size() == 3:
+					res.push_back(Vector3(
+						v3_str[0].to_float(), 
+						v3_str[1].to_float(), 
+						v3_str[2].to_float(),
+					))
+				else:
+					res.push_back(Vector3.ZERO) 
+		"Array[Vector2i]":
+			res = [] as Array[Vector2i]
+			# 将字符串数据中的中文逗号都变为英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for vector2i_str : String in packed_string_array:
+				# 根据英文逗号分割字符串
+				var v2i_str : PackedStringArray = vector2i_str.split(",")
+				if v2i_str.size() == 2:
+					res.push_back(Vector2i(v2i_str[0].to_int(), v2i_str[1].to_int()))
+				else:
+					res.push_back(Vector2i.ZERO)
+		"Array[Vector3i]":
+			res = [] as Array[Vector3i]
+			# 将字符串数据中的中文逗号都变为英文逗号
+			field = field.strip_edges().replace("，", ",")
+			# 根据竖线|分割字符串
+			var packed_string_array : PackedStringArray = field.split("|", false)
+			for vector3i_str : String in packed_string_array:
+				var v3i_str : PackedStringArray = vector3i_str.split(",")
+				if v3i_str.size() == 3:
+					res.push_back(Vector3i(
+						v3i_str[0].to_int(), 
+						v3i_str[1].to_int(), 
+						v3i_str[2].to_int(),
+					))
+				else:
+					res.push_back(Vector3i.ZERO)
 	return res
-
-
-# 解析字段类型
-static func _parse_field_type(raw_type: String) -> String:
-	var key : String = raw_type.strip_edges().to_lower()
-	return DIC_FIELD_TYPE.get(key, "")

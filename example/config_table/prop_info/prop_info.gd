@@ -45,8 +45,8 @@ class Data:
 		data.is_melee_weapon = is_melee_weapon
 		data.pos_2d = pos_2d
 		data.pos_3d = pos_3d
-		data.message = message
-		data.arr_coords = arr_coords
+		data.message = message.duplicate(true)
+		data.arr_coords = arr_coords.duplicate(true)
 		return data
 
 # unique_name -> unique_id

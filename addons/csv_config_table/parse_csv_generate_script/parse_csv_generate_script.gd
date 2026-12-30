@@ -93,8 +93,13 @@ func _write_data_struct(script_file: FileAccess,
 				"name" : arr_field_name[index], 
 				"type" : field_type, 
 				"comment" : arr_field_comment[index]})
-		data_row_assignment = "data.{name} = {name}".format({
-				"name":arr_field_name[index]})
+		# 如果是数组使用duplicate函数拷贝赋值，其他的直接赋值
+		if field_type.begins_with("Array"):
+			data_row_assignment = "data.{name} = {name}.duplicate(true)".format({
+					"name":arr_field_name[index]})
+		else:
+			data_row_assignment = "data.{name} = {name}".format({
+					"name":arr_field_name[index]})
 		data_struct += data_row \
 				+ ("\n\t" if index < arr_field_name.size() - 1 else "")
 		data_struct_assignment += data_row_assignment \
